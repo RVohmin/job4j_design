@@ -1,10 +1,10 @@
 package ru.job4j.design.srp;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Calendar;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ReportEngineTest {
     @Test
@@ -19,7 +19,7 @@ public class ReportEngineTest {
 
         String expect = "name: " + worker1.getName()
                 + System.lineSeparator()
-                + "salary: " + worker1.getSalary() + " euros;\n";
+                + "salary: " + worker1.getSalary() + " euros;" + System.lineSeparator();
         assertEquals(expect, engine.generate(em -> true, hrText, hrDep));
     }
 
@@ -50,7 +50,7 @@ public class ReportEngineTest {
                 + System.lineSeparator()
                 + "<body>"
                 + System.lineSeparator()
-                + "<p>" + "name: " + worker1.getName() + "</p>\n"
+                + "<p>" + "name: " + worker1.getName() + "</p>" + System.lineSeparator()
                 + "<p>" + "salary: " + worker1.getSalary() + " euros;</p>"
                 + System.lineSeparator()
                 + System.lineSeparator()

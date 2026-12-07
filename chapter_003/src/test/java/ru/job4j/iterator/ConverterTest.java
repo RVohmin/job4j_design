@@ -1,17 +1,18 @@
 package ru.job4j.iterator;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
 import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ConverterTest {
     Iterator<Integer> it;
 
-    @Before
+    @BeforeEach
     public void setUp () {
         Iterator<Integer> it1 = Arrays.asList(1, 2, 3).iterator();
         Iterator<Integer> it2 = Arrays.asList(4, 5, 6).iterator();
@@ -83,16 +84,18 @@ public class ConverterTest {
         assertThat(it.hasNext(), is(false));
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void invocationOfNextMethodShouldThrowNoSuchElementException(){
         Iterator<Integer> it1 = Arrays.asList(1,2,3).iterator();
         Iterator<Iterator<Integer>> its = Collections.singletonList(it1).iterator();
         Converter IteratorOfIterators = new Converter();
         it = IteratorOfIterators.convert(its);
-        assertThat(it.next(), is(1));
-        assertThat(it.next(), is(2));
-        assertThat(it.next(), is(3));
-        it.next();
+        assertThrows(NoSuchElementException.class, () -> {
+            assertThat(it.next(), is(1));
+            assertThat(it.next(), is(2));
+            assertThat(it.next(), is(3));
+            it.next();
+        });
     }
 
 }

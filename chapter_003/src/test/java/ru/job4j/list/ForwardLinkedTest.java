@@ -1,26 +1,31 @@
 package ru.job4j.list;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ForwardLinkedTest {
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenDeleteFirst() {
-        ForwardLinked<Integer> linked = new ForwardLinked<>();
-        linked.add(1);
-        linked.deleteFirst();
-        linked.iterator().next();
+        assertThrows(NoSuchElementException.class, () -> {
+            ForwardLinked<Integer> linked = new ForwardLinked<>();
+            linked.add(1);
+            linked.deleteFirst();
+            linked.iterator().next();
+        });
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenDeleteEmptyLinked() {
-        ForwardLinked<Integer> linked = new ForwardLinked<>();
-        linked.deleteFirst();
+        assertThrows(NoSuchElementException.class, () -> {
+            ForwardLinked<Integer> linked = new ForwardLinked<>();
+            linked.deleteFirst();
+        });
     }
 
     @Test

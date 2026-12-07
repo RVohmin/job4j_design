@@ -1,12 +1,13 @@
 package ru.job4j.list;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class SimpleArrayTest2 {
 
@@ -26,31 +27,39 @@ public class SimpleArrayTest2 {
         assertEquals("first", rsl);
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenGetEmpty() {
-        SimpleArray<String> array = new SimpleArray<>();
-        array.getByIndex(0);
+        assertThrows(NoSuchElementException.class, () -> {
+            SimpleArray<String> array = new SimpleArray<>();
+            array.getByIndex(0);
+        });
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenGetOutBound() {
-        SimpleArray<String> array = new SimpleArray<>();
-        array.add("first");
-        array.getByIndex(1);
+        assertThrows(NoSuchElementException.class, () -> {
+            SimpleArray<String> array = new SimpleArray<>();
+            array.add("first");
+            array.getByIndex(1);
+        });
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenGetEmptyFromIt() {
-        SimpleArray<String> array = new SimpleArray<>();
-        array.iterator().next();
+        assertThrows(NoSuchElementException.class, () -> {
+            SimpleArray<String> array = new SimpleArray<>();
+            array.iterator().next();
+        });
     }
 
-    @Test(expected = ConcurrentModificationException.class)
+    @Test
     public void whenCorruptedIt() {
-        SimpleArray<String> array = new SimpleArray<>();
-        array.add("first");
-        Iterator<String> it = array.iterator();
-        array.add("second");
-        it.next();
+        assertThrows(ConcurrentModificationException.class, () -> {
+            SimpleArray<String> array = new SimpleArray<>();
+            array.add("first");
+            Iterator<String> it = array.iterator();
+            array.add("second");
+            it.next();
+        });
     }
 }

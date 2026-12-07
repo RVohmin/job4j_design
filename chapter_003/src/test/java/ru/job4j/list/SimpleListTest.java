@@ -1,17 +1,18 @@
 package ru.job4j.list;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ConcurrentModificationException;
 import java.util.NoSuchElementException;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class SimpleListTest {
     SimpleList<Float> list = new SimpleList<>();
 
-    @Before
+    @BeforeEach
     public void initialize() {
         list.add(1f);
         list.add(2f);
@@ -37,15 +38,17 @@ public class SimpleListTest {
         assertEquals(5, list.size());
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenGetIndexOutOfBoundThenExcepted() {
-        list.get(5);
+        assertThrows(NoSuchElementException.class, () -> list.get(5));
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void whenListEmptyAndGetFirstThenException() {
-        list.clear();
-        list.get(0);
+        assertThrows(NoSuchElementException.class, () -> {
+            list.clear();
+            list.get(0);
+        });
     }
 
     @Test
@@ -54,12 +57,14 @@ public class SimpleListTest {
         assertEquals(0, list.size());
     }
 
-    @Test(expected = ConcurrentModificationException.class)
+    @Test
     public void whenAddInIterationThenException() {
-        for (Float aFloat : list) {
-            list.add(7f);
-            list.remove(5);
-        }
+        assertThrows(ConcurrentModificationException.class, () -> {
+            for (Float aFloat : list) {
+                list.add(7f);
+                list.remove(5);
+            }
+        });
     }
 
     @Test

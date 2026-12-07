@@ -1,17 +1,18 @@
 package ru.job4j.design.tdd.cinema;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import java.util.Calendar;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 public class CinemaTest {
 
-    @Ignore@Test
+    @Disabled
+    @Test
     public void buy() {
         Account account = new AccountCinema();
         Cinema cinema = new Cinema3D();
@@ -20,7 +21,7 @@ public class CinemaTest {
         Ticket ticket = cinema.buy(account, 1, 1, date);
         assertEquals(ticket, new Ticket3D());
     }
-    @Ignore
+    @Disabled
     @Test
     public void find() {
         Cinema cinema = new Cinema3D();
@@ -29,7 +30,7 @@ public class CinemaTest {
         assertEquals(List.of(new Session3D()), sessions);
     }
 
-    @Ignore
+    @Disabled
     @Test
     public void add() {
         Cinema cinema = new Cinema3D();

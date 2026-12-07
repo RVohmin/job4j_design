@@ -1,31 +1,34 @@
 package ru.job4j.iterator;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.NoSuchElementException;
 
 import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class EvenNumbersIteratorTest {
     private EvenNumbersIterator it;
 
-    @Before
+    @BeforeEach
     public void setUp(){
         it = new EvenNumbersIterator(new int[]{1, 2, 3, 4, 5, 6, 7});
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void shouldReturnEvenNumbersSequentially () {
-        assertThat(it.hasNext(), is(true));
-        assertThat(it.next(), is(2));
-        assertThat(it.hasNext(), is(true));
-        assertThat(it.next(), is(4));
-        assertThat(it.hasNext(), is(true));
-        assertThat(it.next(), is(6));
-        assertThat(it.hasNext(), is(false));
-        it.next();
+        assertThrows(NoSuchElementException.class, () -> {
+            assertThat(it.hasNext(), is(true));
+            assertThat(it.next(), is(2));
+            assertThat(it.hasNext(), is(true));
+            assertThat(it.next(), is(4));
+            assertThat(it.hasNext(), is(true));
+            assertThat(it.next(), is(6));
+            assertThat(it.hasNext(), is(false));
+            it.next();
+        });
     }
 
     @Test

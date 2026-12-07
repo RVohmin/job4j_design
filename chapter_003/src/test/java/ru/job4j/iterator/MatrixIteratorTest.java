@@ -1,15 +1,15 @@
 package ru.job4j.iterator;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.*;
+import static org.hamcrest.MatcherAssert.assertThat;
 
 public class MatrixIteratorTest {
     private MatrixIterator<? extends Number> it;
 
-    @Before
+    @BeforeEach
     public void setUp(){
         it = new MatrixIterator<>(new Integer[][] {{1}, {3, 4}, {7}});
     }

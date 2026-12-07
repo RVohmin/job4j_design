@@ -1,9 +1,8 @@
 package ru.job4j.design.lsp;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ParkableTest {
 
@@ -24,20 +23,24 @@ public class ParkableTest {
         assertEquals(car, parking.unpark(555));
     }
 
-    @Test(expected = Exception.class)
+    @Test
     public void whenParkingSmallCoundNotAcceptNewCarThrowException() throws Exception {
         Car car = new CarSmall(100, 555);
         Parking parking = new Parking(0, 1);
-        int number = parking.park(car);
-        assertEquals(car.number(), parking.park(car));
+        assertThrows(Exception.class, () -> {
+            int number = parking.park(car);
+            assertEquals(car.number(), parking.park(car));
+        });
     }
 
-    @Test(expected = Exception.class)
+    @Test
     public void whenParkingBigCoundNotAcceptNewCarThrowException() throws Exception {
         Car car = new CarSmall(200, 555);
         Parking parking = new Parking(0, 1);
-        int number = parking.park(car);
-        assertEquals(car.number(), parking.park(car));
+        assertThrows(Exception.class, () -> {
+            int number = parking.park(car);
+            assertEquals(car.number(), parking.park(car));
+        });
     }
 
     @Test

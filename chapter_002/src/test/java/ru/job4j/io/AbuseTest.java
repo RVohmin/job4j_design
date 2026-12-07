@@ -1,22 +1,22 @@
 package ru.job4j.io;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.*;
+import java.nio.file.Path;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AbuseTest {
-    @Rule
-    public TemporaryFolder folder = new TemporaryFolder();
+    @TempDir
+    Path folder;
 
     @Test
     public void drop() throws IOException {
-        File source = folder.newFile("source.txt");
-        File target = folder.newFile("target.txt");
+        File source = folder.resolve("source.txt").toFile();
+        File target = folder.resolve("target.txt").toFile();
         try (PrintWriter out = new PrintWriter(source)) {
             out.println("hello foolish dude ");
         }

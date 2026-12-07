@@ -1,18 +1,19 @@
 package ru.job4j.list;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MyLinkedListTest {
     MyLinkedList<Float> list = new MyLinkedList<>();
     Iterator<Float> iterator = list.iterator();
 
-    @Before
+    @BeforeEach
     public void initialize() {
         list.add(1f);
         list.add(2f);
@@ -38,15 +39,17 @@ public class MyLinkedListTest {
         assertEquals(5, list.size());
     }
 
-    @Test(expected = IndexOutOfBoundsException.class)
+    @Test
     public void whenGetIndexOutOfBoundThenExcepted() {
-        list.get(5);
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(5));
     }
 
-    @Test(expected = IndexOutOfBoundsException.class)
+    @Test
     public void whenListEmptyAndGetFirstThenIndexOutOfBoundThenExcepted() {
-        list.clear();
-        list.get(0);
+        assertThrows(IndexOutOfBoundsException.class, () -> {
+            list.clear();
+            list.get(0);
+        });
     }
 
     @Test
@@ -55,12 +58,14 @@ public class MyLinkedListTest {
         assertEquals(0, list.size());
     }
 
-    @Test(expected = ConcurrentModificationException.class)
+    @Test
     public void whenAddInIterationThenException() {
-        while (iterator.hasNext()) {
-            list.add(7f);
-            iterator.next();
-        }
+        assertThrows(ConcurrentModificationException.class, () -> {
+            while (iterator.hasNext()) {
+                list.add(7f);
+                iterator.next();
+            }
+        });
     }
 
     @Test
